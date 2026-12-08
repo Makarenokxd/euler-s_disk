@@ -15,6 +15,8 @@
 - **Доклад.** 10 минут, 6–7 слайдов, демонстрация диска на экзамене.
 
 Подробный план с этапами и сроками: [docs/plan.md](docs/plan.md).
+Полный вывод формул: [theory/theory.md](theory/theory.md), его численная проверка: [sim/check_theory.py](sim/check_theory.py).
+Задание для интерактивной визуализации: [docs/visualize-spec.md](docs/visualize-spec.md).
 
 ## Структура репозитория
 
