@@ -1,0 +1,584 @@
+% Отчёт по вопросу по выбору (ВПВ) «Диск Эйлера».
+% Сборка: pdflatex report.tex (дважды) из папки report/ — или загрузить папку report/ в Overleaf.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,left=2cm,right=2cm,top=2cm,bottom=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{headblue}{RGB}{220,232,246}
+\definecolor{headgreen}{RGB}{226,240,219}
+\captionsetup{labelsep=period,font=small,justification=centering}
+\addto\captionsrussian{\renewcommand{\figurename}{Рис.}}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\parindent}{1.5em}
+
+\newcommand{\blank}[1][2.2cm]{\underline{\hspace{#1}}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\large\bfseries Вопрос по выбору (ВПВ) по общей физике. Механика}\\[8pt]
+  {\Large Диск Эйлера: что останавливает диск ---\\[2pt] вязкий воздух или трение качения?}\\[16pt]
+  Выполнил: Ведянин Макар, группа Б03-605 (ФАКТ), дата сдачи 29.12.2026
+\end{center}
+
+\section{Аннотация}
+
+\textbf{Цель работы:} вывести закон стационарного качения диска Эйлера $\Omega^2\sin\alpha = g/(\gamma_1 R)$
+и его следствия; измерить, как угол наклона $\alpha$ и частота прецессии $\Omega$ меняются перед остановкой;
+по показателям степени в законах $\alpha\propto(t_0-t)^{n_\alpha}$, $\Omega\propto(t_0-t)^{-n_\Omega}$ определить,
+какой механизм потерь энергии доминирует --- вязкий слой воздуха под диском или трение качения;
+сравнить сплошной диск, кольцо той же массы и радиуса и диск со смещённым центром масс.
+
+\textbf{В работе используются:} диск Эйлера (хромированная сталь, $R\approx 3{,}8$~см, $M\approx 0{,}4$~кг)
+с вогнутым зеркальным основанием, стальное кольцо той же массы и радиуса, диски другой массы,
+смартфон с микрофоном и замедленной съёмкой 240~кадр/с, штатив, лазерная указка и экран,
+весы, штангенциркуль; численная модель (интегрирование уравнений движения твёрдого тела).
+
+Диск ставят на ребро и раскручивают. Он катится по краю без проскальзывания, точка касания обегает
+окружность с частотой $f=\Omega/2\pi$ --- её слышно как звук, нарастающий к концу движения. Частоту $f(t)$
+находят по спектрограмме записи звука, угол $\alpha(t)$ --- по видео сбоку и по отражённому лазерному лучу.
+Проверяют закон стационарного качения, затем нелинейной аппроксимацией с моментом остановки $t_0$ как
+параметром находят показатели $n_\alpha$, $n_\Omega$ и сравнивают их с предсказаниями моделей потерь.
+Сравнение кольца с диском отделяет вклад воздушного клина под диском: под кольцом его нет.
+
+\section{Теоретические сведения}
+
+\subsection*{Обозначения и допущения}
+
+$M$, $R$ --- масса и радиус диска; $I_1=\gamma_1MR^2$ --- момент инерции относительно диаметра,
+$I_3=\gamma_3MR^2$ --- относительно оси симметрии (сплошной диск $\gamma_1=1/4$, $\gamma_3=1/2$;
+тонкое кольцо $\gamma_1=1/2$, $\gamma_3=1$); $\alpha$ --- угол между плоскостью диска и столом
+(он же угол оси диска с вертикалью); $\varphi$ --- угол поворота вертикальной плоскости, содержащей ось диска,
+$\Omega=\dot\varphi$ --- частота прецессии; $\psi$ --- угол собственного вращения; $G$ и $P$ --- центр масс и
+точка касания. Диск тонкий и абсолютно твёрдый, стол горизонтальный, качение без проскальзывания.
+
+\subsection*{Кинематика}
+
+Введём подвижный базис Резаля, который поворачивается вместе с осью диска, но не участвует в собственном
+вращении: $\vect n$ --- ось диска, $\vect e_2$ --- в плоскости диска от $P$ к $G$, $\vect e_1=\vect e_2\times\vect n$.
+Центр масс находится на высоте $z_G=R\sin\alpha$, $\overrightarrow{PG}=R\,\vect e_2$. Угловая скорость диска
+\begin{equation}
+  \boldsymbol\omega=\dot\alpha\,\vect e_1+\dot\varphi\sin\alpha\,\vect e_2+\omega_3\,\vect n,
+  \qquad \omega_3=\dot\psi+\dot\varphi\cos\alpha .
+\end{equation}
+Условие качения без проскальзывания (скорость точки касания равна нулю):
+\begin{equation}
+  \vect v_G=\boldsymbol\omega\times\overrightarrow{PG}=R\left(-\omega_3\,\vect e_1+\dot\alpha\,\vect n\right).
+\end{equation}
+Связь неголономная: она ограничивает скорости, но не координаты.
+
+\subsection*{Уравнения движения}
+
+Сила реакции стола $\vect F$ приложена в точке $P$. Закон движения центра масс и уравнение моментов
+относительно $G$:
+\begin{equation}
+  M\dot{\vect v}_G=\vect F-Mg\,\hat{\vect z},\qquad
+  \frac{d\vect L_G}{dt}=\overrightarrow{GP}\times\vect F,\qquad
+  \vect L_G=I_1\dot\alpha\,\vect e_1+I_1\dot\varphi\sin\alpha\,\vect e_2+I_3\omega_3\,\vect n .
+\end{equation}
+Производные в подвижном базисе берутся по теореме Резаля. Исключив $\vect F$, получим
+($s=\sin\alpha$, $c=\cos\alpha$):
+\begin{gather}
+  \label{eq:motion}(I_1+MR^2)\,\ddot\alpha+s\,\dot\varphi\left[(I_3+MR^2)\,\omega_3-I_1\dot\varphi\,c\right]+MgR\,c=0,\\
+  I_1\left(\ddot\varphi\,s+2\dot\varphi\dot\alpha\,c\right)=I_3\,\dot\alpha\,\omega_3,\qquad
+  (I_3+MR^2)\,\dot\omega_3=MR^2\,\dot\varphi\,\dot\alpha\,s .
+\end{gather}
+Связь качения работы не совершает, поэтому без потерь сохраняется энергия
+\begin{equation}
+  E=\tfrac12MR^2\left(\omega_3^2+\dot\alpha^2\right)+\tfrac12\left(I_1\dot\alpha^2+I_1\dot\varphi^2s^2+I_3\omega_3^2\right)+MgR\,s .
+\end{equation}
+
+\subsection*{Режим диска Эйлера: центр масс неподвижен}
+
+На финальной стадии центр масс почти стоит: $\vect v_G=0$, т.\,е. $\omega_3=0$ и $\dot\alpha=0$.
+Тогда $\boldsymbol\omega=\Omega\sin\alpha\,\vect e_2$ направлена вдоль $PG$ --- диск мгновенно вращается вокруг
+прямой, проходящей через точку касания и центр. Из первого уравнения~\eqref{eq:motion}:
+\begin{equation}
+  I_1\,\Omega^2\sin\alpha=MgR
+  \quad\Longrightarrow\quad
+  \boxed{\;\Omega^2\sin\alpha=\frac{g}{\gamma_1R}\;}\label{eq:steady}
+  \qquad\text{диск: }\ \Omega^2\sin\alpha=\frac{4g}{R},\qquad
+  \text{кольцо: }\ \Omega^2\sin\alpha=\frac{2g}{R}.
+\end{equation}
+Смысл формулы: момент силы реакции $Mg$ относительно центра, $MgR\cos\alpha$, равен скорости поворота
+горизонтальной составляющей момента импульса $I_1\Omega\sin\alpha\cdot\Omega\cos\alpha$ (рис.~\ref{fig:forces}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=1.0]
+    \def\R{3.0}\def\ang{30}
+    \coordinate (P) at (0,0);
+    \coordinate (G) at ({\R*cos(\ang)},{\R*sin(\ang)});
+    \coordinate (Q) at ({2*\R*cos(\ang)},{2*\R*sin(\ang)});
+    \fill[gray!12] (-1.2,-0.3) rectangle (6.6,0);
+    \draw[thick] (-1.2,0) -- (6.6,0);
+    \draw[line width=5pt,gray!55] (P) -- (Q);
+    \draw[dashed] ($(G)+(0,-1.6)$) -- ($(G)+(0,2.3)$);
+    \draw[->,thick] ([shift={(0,1.9)}]G) ++(0.55,0) arc[x radius=0.55, y radius=0.17, start angle=0, end angle=300];
+    \node at ($(G)+(0.95,1.95)$) {$\Omega$};
+    \draw[->,very thick,red!70!black] (G) -- ++(0,-1.3) node[right] {$M\vect g$};
+    \draw[->,very thick,blue!70!black] (P) -- ++(0,1.3) node[left] {$\vect N$};
+    \draw[->,very thick,orange!85!black] (P) -- ($(P)!0.55!(G)$) node[above left] {$\boldsymbol\omega$};
+    \draw (1.1,0) arc[start angle=0,end angle=\ang,radius=1.1];
+    \node at (1.35,0.32) {$\alpha$};
+    \fill (G) circle (1.8pt) node[above left] {$G$};
+    \fill (P) circle (1.8pt) node[below left] {$P$};
+    \draw[<->] (0,-0.6) -- ({\R*cos(\ang)},-0.6) node[midway,below] {$R\cos\alpha$};
+  \end{tikzpicture}
+  \caption{Диск в режиме Эйлера (вид сбоку, диск показан ребром): центр масс $G$ неподвижен,
+  точка касания $P$ обегает окружность радиуса $R\cos\alpha$ с угловой скоростью $\Omega$,
+  угловая скорость $\boldsymbol\omega$ направлена вдоль $PG$}
+  \label{fig:forces}
+\end{figure}
+
+\textbf{Следствия.}
+\begin{enumerate}
+  \item При $\alpha\to0$: $\Omega\approx2\sqrt{g/(R\alpha)}\to\infty$. Слышимый звук имеет частоту $f=\Omega/2\pi$.
+  \item Собственное вращение $\dot\psi=-\Omega\cos\alpha$; метка на диске поворачивается в лабораторной системе
+    со скоростью $\Omega(1-\cos\alpha)\approx\Omega\alpha^2/2\to0$: звук становится выше, а надпись почти замирает.
+  \item В этом режиме $\vect a_G=0$, поэтому $\vect F=Mg\hat{\vect z}$: $N=Mg$, а сила трения равна нулю.
+  \item Энергия: кинетическая $\tfrac12I_1\Omega^2\sin^2\alpha=\tfrac12MgR\sin\alpha$ плюс потенциальная:
+  \begin{equation}
+    E=\tfrac32\,MgR\sin\alpha\approx\tfrac32\,MgR\,\alpha .
+  \end{equation}
+  Она не зависит от $\gamma_1$ --- одинакова для диска и кольца.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=0.72\textwidth,height=5.6cm,xmin=0,xmax=40,ymin=0,ymax=50,
+      xlabel={$\alpha$, $^\circ$},ylabel={$f=\Omega/2\pi$, Гц},grid=both,grid style={gray!25},
+      domain=1:40,samples=160,legend pos=north east,legend cell align=left]
+      \addplot[blue!70!black,thick] {1/(2*pi)*sqrt(9.81/(0.25*0.038*sin(x)))};
+      \addlegendentry{сплошной диск, $\gamma_1=1/4$}
+      \addplot[red!75!black,thick,dashed] {1/(2*pi)*sqrt(9.81/(0.5*0.038*sin(x)))};
+      \addlegendentry{кольцо, $\gamma_1=1/2$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Частота звука по~\eqref{eq:steady} для $R=3{,}8$~см: при одном угле кольцо звучит в $\sqrt2$ раз ниже диска}
+  \label{fig:freq}
+\end{figure}
+
+\subsection*{Нутация}
+
+Если диск запущен не точно в стационарный режим, угол $\alpha$ колеблется около $\alpha_0$. Линеаризация
+уравнений движения вокруг $\omega_3=0$, $\dot\alpha=0$, $\dot\varphi=\Omega_0$ даёт частоту
+\begin{equation}
+  \label{eq:nu}\nu^2=\frac{g}{(1+\gamma_1)R}\left(\frac{3\cos^2\alpha_0}{\sin\alpha_0}+\frac{\sin\alpha_0}{\gamma_1}\right)>0 .
+\end{equation}
+Режим устойчив при любом угле; при малых $\alpha$ для диска $\nu\approx\sqrt{3/5}\,\Omega\approx0{,}77\,\Omega$.
+
+\subsection*{Потери энергии и сингулярность за конечное время}
+
+Пусть угол меняется медленно по сравнению с периодом прецессии. Тогда диск в каждый момент находится в
+режиме~\eqref{eq:steady}, а $\alpha(t)$ определяется балансом энергии с мощностью потерь $\Phi(\alpha)$:
+\begin{equation}
+  \frac{dE}{dt}=\tfrac32MgR\,\dot\alpha=-\Phi(\alpha).
+\end{equation}
+Если $\Phi\propto\alpha^{-k}$ с $k>-1$, диск останавливается за \emph{конечное} время $t_0$:
+\begin{equation}
+  \alpha\propto(t_0-t)^{n_\alpha},\quad n_\alpha=\frac{1}{k+1};\qquad
+  \Omega\propto\alpha^{-1/2}\propto(t_0-t)^{-n_\Omega},\quad n_\Omega=\frac{n_\alpha}{2}.
+\end{equation}
+Соотношение $n_\Omega=n_\alpha/2$ не зависит от механизма --- это проверка формулы~\eqref{eq:steady}; сам показатель $n_\alpha$
+указывает на механизм.
+
+\textbf{Вязкий слой воздуха} (Моффатт, 2000). Под диском клиновидный зазор толщиной $\sim R\alpha$; скорость
+сдвига $\sim\Omega/\alpha$, объём $\sim R^3\alpha$:
+\begin{equation}
+  \Phi_{\text{возд}}=C_a\mu\frac{R^3\Omega^2}{\alpha}=4C_a\mu g\frac{R^2}{\alpha^2}
+  \quad\Longrightarrow\quad
+  \alpha^3=\frac{8C_a\mu R}{M}\,(t_0-t),\qquad n_\alpha=\tfrac13,\ n_\Omega=\tfrac16,\label{eq:air}
+\end{equation}
+$\mu\approx1{,}8\cdot10^{-5}$~Па$\cdot$с --- вязкость воздуха, $C_a\sim\pi$. Время до остановки пропорционально $M$.
+
+\textbf{Трение качения} (момент $\delta N$, $\delta$ --- плечо трения качения, $|\boldsymbol\omega|=\Omega\sin\alpha$):
+\begin{equation}
+  \Phi_{\text{кач}}=\delta Mg\,\Omega\alpha=2\delta Mg\sqrt{\frac{g\alpha}{R}}
+  \quad\Longrightarrow\quad
+  \alpha=\left[\frac{2\delta}{3R}\sqrt{\frac gR}\,(t_0-t)\right]^2,\qquad n_\alpha=2,\ n_\Omega=1 .\label{eq:fric}
+\end{equation}
+Масса сокращается: время не зависит от $M$.
+
+\begin{table}[H]
+  \centering
+  \caption{Сводка механизмов потерь}
+  \label{tab:mech}
+  \small
+  \begin{tabular}{|p{3.3cm}|c|c|c|c|p{4.4cm}|}
+    \hline
+    \rowcolor{headblue} Механизм & $\Phi(\alpha)$ & $k$ & $n_\alpha$ & $n_\Omega$ & Кольцо против диска \\ \hline
+    Воздух под диском & $\propto\mu R^2/\alpha^2$ & 2 & 1/3 & 1/6 & у кольца клина нет --- крутится намного дольше \\ \hline
+    Трение качения & $\propto\delta Mg\sqrt{g\alpha/R}$ & $-1/2$ & 2 & 1 & кольцо крутится дольше в $\sqrt2$ раз \\ \hline
+    Эксперимент Капса и др. (2004) & --- & 0,5--1 & 0,49--0,66 & 0,30--0,39 & --- \\ \hline
+  \end{tabular}
+\end{table}
+
+Реально работают оба механизма. Трение качения растёт с углом, воздух --- наоборот; они равны при
+\begin{equation}
+  \alpha_*^{5/2}=\frac{2C_a\mu R^{5/2}}{\delta M\sqrt g}.\label{eq:astar}
+\end{equation}
+При $\alpha>\alpha_*$ доминирует трение качения, при $\alpha<\alpha_*$ --- воздух (Thorne и др., 2026). Поэтому
+показатели нужно подгонять отдельно для ранней и поздней стадий.
+
+\subsection*{Тело со смещённым центром масс}
+
+Если центр масс $G$ смещён от центра диска $C$ на расстояние $d$ (например, сбоку вырезано отверстие),
+стационарного режима~\eqref{eq:steady} нет: при повороте диска момент силы тяжести относительно точки касания меняется.
+Движение описывается общими уравнениями Ньютона--Эйлера со связью качения:
+\begin{equation}
+  \label{eq:general}M\vect a_G=\vect F-M\vect g,\qquad
+  \frac{d\vect L_G}{dt}=(\vect r_P-\vect r_G)\times\vect F,\qquad
+  \vect v_G=\boldsymbol\omega\times(\vect r_G-\vect r_P),
+\end{equation}
+где тензор инерции $\hat I_G$ уже не диагонален в базисе Резаля. Эти уравнения решаются только численно (раздел~5).
+
+\subsection*{Границы применимости}
+
+Адиабатичность нарушается в последние миллисекунды ($\dot\alpha/\alpha\to\infty$). Кроме того, теория не учитывает
+отрыв от стола ($N<0$), проскальзывание, скругление кромки радиуса $r\ll R$ (существенно при $\alpha\sim r/R$)
+и толщину диска $h$: у игрушки $h\approx R/3$, что даёт малую поправку $\gamma_1=\tfrac14+h^2/12R^2\approx0{,}26$.
+
+\section{Методика эксперимента}
+
+\subsection*{Установка}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[>=Stealth,font=\small]
+    \draw[fill=gray!35] (-2.4,0) -- (-2.4,-0.35) arc[start angle=180,end angle=360,x radius=2.4,y radius=0.45] -- (2.4,0) -- cycle;
+    \draw[fill=gray!15] (0,0) ellipse (2.4 and 0.45);
+    \draw[line width=4pt,gray!60] (-0.55,0.05) -- (0.75,0.8);
+    \node at (0.25,1.15) {2};
+    \node at (-1.9,-0.75) {1};
+    \draw[fill=white] (-4.4,0.35) rectangle (-3.6,1.6); \node at (-4.0,1.85) {3};
+    \draw (-4.0,0.55) circle (0.08);
+    \draw[fill=white] (3.6,-0.05) rectangle (4.6,0.55); \draw (3.6,0.25) -- (3.35,0.25); \node at (4.1,0.85) {4};
+    \draw[fill=red!20] (-3.0,2.6) rectangle (-2.2,2.85); \node at (-2.6,3.1) {5};
+    \draw[red!70!black,->] (-2.2,2.72) -- (0.1,0.55);
+    \draw[red!70!black,->] (0.1,0.55) -- (2.0,2.9);
+    \draw[very thick] (1.6,3.05) -- (3.2,2.6); \node at (3.45,2.95) {6};
+  \end{tikzpicture}
+  \caption{Схема установки: 1 --- вогнутое зеркальное основание, 2 --- диск (кольцо), 3 --- смартфон
+  (запись звука), 4 --- камера 240~кадр/с на уровне стола, 5 --- лазерная указка, 6 --- экран для
+  отражённого пятна}
+  \label{fig:setup}
+\end{figure}
+
+\subsection*{Методики измерений}
+
+\begin{enumerate}
+  \item \textbf{Звук $\to f(t)$.} Запись WAV 48~кГц, спектрограмма с окном 20--50~мс, положение пика основной
+    частоты в каждом окне. Основная частота звука равна частоте обхода точки касания $f=\Omega/2\pi$.
+  \item \textbf{Видео сбоку $\to\alpha(t)$.} Камера на уровне стола, 240~кадр/с, масштаб --- по линейке в кадре.
+    Высота верхней точки диска $H=2R\sin\alpha$.
+  \item \textbf{Лазер $\to\alpha(t)$ на малых углах.} Луч отражается от верхней грани на экран; пятно описывает
+    окружность, радиус которой растёт с $\alpha$ (метод Капса и др.).
+  \item \textbf{Время вращения} $t_0$ от запуска при одинаковом начальном угле, по 10 запусков на конфигурацию.
+\end{enumerate}
+
+\subsection*{Расчётные формулы}
+
+Угол по высоте верхней точки и проверочная величина закона~\eqref{eq:steady} ($K=1$ при стационарном качении):
+\begin{equation}
+  \label{eq:K}\alpha=\arcsin\frac{H}{2R},\qquad K=\frac{\gamma_1R\,\Omega^2\sin\alpha}{g}=\frac{4\pi^2\gamma_1R f^2\sin\alpha}{g}.
+\end{equation}
+Нелинейная аппроксимация (метод наименьших квадратов, $t_0$ --- свободный параметр):
+\begin{equation}
+  \label{eq:fit}f(t)=A\,(t_0-t)^{-n_\Omega},\qquad \alpha(t)=B\,(t_0-t)^{n_\alpha}.
+\end{equation}
+Погрешности: частоты --- ширина пика спектра $\sigma_f\approx1/\tau_{\text{окна}}$; угла ---
+$\sigma_\alpha=\sigma_H/(2R\cos\alpha)$;
+\begin{equation}
+  \varepsilon_K=\sqrt{\varepsilon_R^2+4\varepsilon_f^2+(\sigma_\alpha\operatorname{ctg}\alpha)^2};
+\end{equation}
+параметров аппроксимации --- из ковариационной матрицы и по разбросу между 10 запусками
+(стандартная ошибка среднего).
+
+\begin{table}[H]
+  \centering
+  \caption{Серии измерений}
+  \label{tab:series}
+  \small
+  \begin{tabular}{|c|l|l|c|}
+    \hline
+    \rowcolor{headblue} Серия & Что меняем & Что проверяем & Запусков \\ \hline
+    A & ничего: основной диск на стекле & $K=1$ по~\eqref{eq:K}; $n_\Omega=n_\alpha/2$ & 10 \\ \hline
+    B & масса диска при том же $R$ & зависят ли $t_0$ и показатели от $M$ & $3\times10$ \\ \hline
+    C & диск и кольцо одной массы и радиуса & роль воздушного клина & $2\times10$ \\ \hline
+    D & поверхность: стекло, оргстекло, дерево & роль трения качения & $3\times10$ \\ \hline
+    E & вакуум (если доступен) & прямая проверка модели Моффатта & 5--10 \\ \hline
+  \end{tabular}
+\end{table}
+
+\section{Ход работы}
+
+\begin{enumerate}
+  \item Взвесить диски и кольцо, измерить штангенциркулем радиус $R$ и толщину $h$ (табл.~\ref{tab:bodies}).
+  \item Установить зеркальное основание горизонтально (по уровню). Закрепить смартфон в 10--15~см от основания,
+    камеру --- на уровне стола сбоку, лазер --- так, чтобы отражённый от диска луч попадал на экран.
+  \item Запустить запись звука и видео, поставить диск на ребро под углом $\approx20^\circ$ и раскрутить.
+    Записывать до полной остановки; отметить время запуска и остановки.
+  \item Повторить п.~3 десять раз (серия A), затем для остальных серий по табл.~\ref{tab:series}.
+  \item Для каждого запуска построить спектрограмму, получить таблицу $f(t)$; по видео --- таблицу $H(t)$
+    и $\alpha(t)$ по~\eqref{eq:K}.
+  \item Найти $t_0$, $n_\Omega$, $n_\alpha$ по~\eqref{eq:fit} отдельно для ранней ($\alpha>\alpha_*$) и поздней стадий;
+    проверить $K=1$ и $n_\Omega=n_\alpha/2$.
+\end{enumerate}
+
+\section{Численное моделирование}
+
+\subsection*{Модель}
+
+Уравнения~\eqref{eq:general} для тонкого твёрдого тела, катящегося без проскальзывания по горизонтальной плоскости, решаются
+методом Рунге--Кутты 4-го порядка с шагом $h=20$~мкс (код: \texttt{sim/rolling\_body.mjs}, тесты:
+\texttt{sim/rolling\_body.test.mjs}, данные для графиков: \texttt{report/data/make\_data.mjs}).
+Состояние --- матрица поворота тела, угловая скорость и положение центра диска; ускорение $\dot{\boldsymbol\omega}$
+и сила реакции $\vect F$ находятся из линейной системы $3\times3$, высота центра на каждом шаге берётся из
+условия касания. Потерь в модели нет, поэтому сохранение энергии --- проверка кода.
+
+Параметры: $M=0{,}4$~кг, $R=3{,}8$~см, $g=9{,}81$~м/с$^2$. Начальное условие --- стационарное качение
+с $\boldsymbol\omega\parallel PG$ и $\vect v_G=0$. Рассмотрены три тела (рис.~\ref{fig:bodies}):
+сплошной диск; кольцо ($\gamma_1=1/2$, $\gamma_3=1$); диск с круглым вырезом радиуса $0{,}42R$, центр которого
+отстоит от оси на $0{,}42R$. У диска с вырезом центр масс смещён на $d=0{,}090R=3{,}4$~мм, главные моменты
+инерции относительно центра масс $(0{,}294;\ 0{,}542;\ 0{,}248)\,MR^2$, средний $\gamma_1=0{,}271$.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.32\textwidth}\centering
+    \includegraphics[width=\linewidth]{figures/model-disk.png}\caption{сплошной диск}\end{subfigure}\hfill
+  \begin{subfigure}{0.32\textwidth}\centering
+    \includegraphics[width=\linewidth]{figures/model-ring.png}\caption{кольцо}\end{subfigure}\hfill
+  \begin{subfigure}{0.32\textwidth}\centering
+    \includegraphics[width=\linewidth]{figures/model-cut.png}\caption{диск с вырезом}\end{subfigure}
+  \caption{Исследованные тела в интерактивной модели ($\alpha=30^\circ$); оранжевая точка --- точка касания,
+  красная --- смещённый центр масс}
+  \label{fig:bodies}
+\end{figure}
+
+\subsection*{Проверка модели}
+
+\begin{table}[H]
+  \centering
+  \caption{Частота прецессии в модели и по формуле~\eqref{eq:steady}; дрейф энергии за 2~с}
+  \label{tab:check}
+  \small
+  \begin{tabular}{|l|c|c|c|c|}
+    \hline
+    \rowcolor{headgreen} Тело & $\alpha$, $^\circ$ & $\Omega_{\text{мод}}$, рад/с & $\Omega_{\text{теор}}$, рад/с & $|\Delta E/E|$ \\ \hline
+    \multirow{3}{*}{Сплошной диск} & 30 & 45,445 & 45,445 & $2\cdot10^{-14}$ \\ \cline{2-5}
+     & 10 & 77,115 & 77,115 & $7\cdot10^{-15}$ \\ \cline{2-5}
+     & 2 & 172,01 & 172,01 & $2\cdot10^{-12}$ \\ \hline
+    \multirow{3}{*}{Кольцо} & 30 & 32,135 & 32,135 & $8\cdot10^{-15}$ \\ \cline{2-5}
+     & 10 & 54,528 & 54,528 & $2\cdot10^{-14}$ \\ \cline{2-5}
+     & 2 & 121,63 & 121,63 & $5\cdot10^{-14}$ \\ \hline
+  \end{tabular}
+\end{table}
+
+Для симметричных тел модель воспроизводит закон~\eqref{eq:steady} до пяти значащих цифр, угол остаётся постоянным,
+$N=Mg$, энергия сохраняется с точностью $10^{-12}$. Отношение частот диска и кольца равно $\sqrt2$.
+
+\subsection*{Диск со смещённым центром масс}
+
+\begin{table}[H]
+  \centering
+  \caption{Диск с вырезом: размах угла, частота колебаний угла $\nu$ и нормальная реакция (интервал 2~с)}
+  \label{tab:cut}
+  \small
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    \rowcolor{headgreen} $\alpha_0$, $^\circ$ & $\alpha_{\min}$--$\alpha_{\max}$, $^\circ$ & $\nu_{\text{мод}}$, Гц & $\nu$ по~\eqref{eq:nu}, Гц & $\Omega/2\pi$, Гц & $N/Mg$ \\ \hline
+    30 & 17,1--34,3 & 5,66 & 5,71 & 7,02 & 0,42--2,81 \\ \hline
+    10 & 8,8--11,1 & 9,57 & 9,46 & 11,86 & 0,57--1,47 \\ \hline
+    2 & 1,75--2,21 & 21,3 & 21,0 & 26,5 & 0,58--1,45 \\ \hline
+  \end{tabular}
+\end{table}
+
+Смещение центра масс всего на $0{,}09R$ раскачивает нутацию: угол колеблется с частотой, совпадающей
+с формулой~\eqref{eq:nu} (при $\gamma_1=0{,}271$) с точностью 1--1,5\,\%, т.\,е. $\nu\approx0{,}8\,\Omega$. Центр масс перестаёт
+быть неподвижным и смещается на $\sim1$~см, точка касания идёт не по окружности (рис.~\ref{fig:cut}).
+Нормальная реакция меняется в несколько раз, а раз центр масс ускоряется, в точке касания нужна сила трения
+(у симметричного диска в стационаре она равна нулю). Поэтому следует ожидать, что реальный несимметричный диск
+будет проскальзывать и подпрыгивать раньше и остановится быстрее.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.49\textwidth}\centering
+    \begin{tikzpicture}
+      \begin{axis}[width=\linewidth,height=5.6cm,xlabel={$t$, с},ylabel={$\alpha$, $^\circ$},
+        xmin=0,xmax=0.6,ymin=15,ymax=36,grid=both,grid style={gray!25},
+        legend pos=south east,legend cell align=left,legend style={font=\footnotesize}]
+        \addplot[blue!70!black,thick] table[x=t,y=alpha]{data/disk30.dat};
+        \addlegendentry{сплошной диск}
+        \addplot[red!75!black,thick] table[x=t,y=alpha]{data/cut30.dat};
+        \addlegendentry{диск с вырезом}
+      \end{axis}
+    \end{tikzpicture}
+    \caption{угол наклона}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\textwidth}\centering
+    \begin{tikzpicture}
+      \begin{axis}[width=\linewidth,height=5.6cm,axis equal image,xlabel={$x$, мм},ylabel={$y$, мм},
+        xmin=-48,xmax=48,ymin=-48,ymax=48,grid=both,grid style={gray!25},
+        legend pos=south east,legend cell align=left,legend style={font=\footnotesize}]
+        \addplot[teal!70!black] table[x=Px,y=Py]{data/cut30.dat};
+        \addlegendentry{точка касания $P$}
+        \addplot[red!75!black,thick] table[x=Gx,y=Gy]{data/cut30.dat};
+        \addlegendentry{центр масс $G$}
+      \end{axis}
+    \end{tikzpicture}
+    \caption{траектории (вид сверху)}
+  \end{subfigure}
+  \caption{Модель: старт из стационарного качения при $\alpha_0=30^\circ$, первые 0,6~с}
+  \label{fig:cut}
+\end{figure}
+
+\subsection*{Оценки времени остановки}
+
+Для игрушки ($M=0{,}4$~кг, $R=3{,}8$~см, $C_a=\pi$) один только воздух по~\eqref{eq:air} остановил бы диск с $20^\circ$
+лишь за $\approx990$~с, а наблюдаемое время --- 1,5--2~мин. Значит, на ранней стадии доминирует трение качения.
+Чтобы по~\eqref{eq:fric} время с $20^\circ$ было $\approx100$~с, нужно плечо $\delta\approx21$~мкм. При таком $\delta$
+по~\eqref{eq:astar} $\alpha_*\approx3{,}9^\circ$: последние $\approx7$~с (от $\alpha_*$ до остановки) должен определять воздух.
+Эти числа --- оценки; $\delta$ и $C_a$ будут найдены из эксперимента.
+
+\section{Экспериментальные данные}
+
+Погрешности приборов: $\sigma_M=$~\blank[1.5cm]~г, $\sigma_R=$~\blank[1.5cm]~мм,
+$\sigma_t=$~\blank[1.5cm]~с, частота кадров камеры \blank[1.5cm]~кадр/с.
+
+\begin{table}[H]
+  \centering
+  \caption{Параметры тел}
+  \label{tab:bodies}
+  \begin{tabular}{|p{4.2cm}|p{2cm}|p{2cm}|p{2cm}|p{2cm}|}
+    \hline
+    \rowcolor{headblue} Тело & $M$, г & $R$, мм & $h$, мм & $\gamma_1$ \\ \hline
+    Основной диск & & & & \\ \hline
+    Диск массы 2 & & & & \\ \hline
+    Диск массы 3 & & & & \\ \hline
+    Кольцо & & & & \\ \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Время вращения $t_0$, с (начальный угол $\approx20^\circ$)}
+  \label{tab:t0}
+  \small
+  \begin{tabular}{|c|p{1.25cm}|p{1.25cm}|p{1.25cm}|p{1.25cm}|p{1.25cm}|p{1.25cm}|p{1.25cm}|p{1.25cm}|}
+    \hline
+    \rowcolor{headblue} № & A & B$_2$ & B$_3$ & C (кольцо) & D (оргстекло) & D (дерево) & E & \\ \hline
+    1 & & & & & & & & \\ \hline
+    2 & & & & & & & & \\ \hline
+    3 & & & & & & & & \\ \hline
+    4 & & & & & & & & \\ \hline
+    5 & & & & & & & & \\ \hline
+    6 & & & & & & & & \\ \hline
+    7 & & & & & & & & \\ \hline
+    8 & & & & & & & & \\ \hline
+    9 & & & & & & & & \\ \hline
+    10 & & & & & & & & \\ \hline
+    $\langle t_0\rangle$ & & & & & & & & \\ \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Пример записи одного запуска (серия \blank[1cm], запуск № \blank[1cm])}
+  \label{tab:run}
+  \small
+  \begin{tabular}{|c|p{1.1cm}|p{1.1cm}|p{1.1cm}|p{1.1cm}|p{1.1cm}|p{1.1cm}|p{1.1cm}|p{1.1cm}|p{1.1cm}|}
+    \hline
+    \rowcolor{headblue} $t_0-t$, с & & & & & & & & & \\ \hline
+    $f$, Гц & & & & & & & & & \\ \hline
+    $H$, мм & & & & & & & & & \\ \hline
+    $\alpha$, $^\circ$ & & & & & & & & & \\ \hline
+    $K$ & & & & & & & & & \\ \hline
+  \end{tabular}
+\end{table}
+
+\section{Обработка результатов}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=0.72\textwidth,height=6.5cm,xmode=log,ymode=log,
+      xmin=0.01,xmax=100,ymin=3,ymax=300,grid=both,grid style={gray!25},
+      xlabel={$t_0-t$, с},ylabel={$f$, Гц}]
+      \addplot[draw=none] coordinates {(1,10)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Зависимость частоты звука от времени до остановки в двойном логарифмическом масштабе
+  (наклон равен $-n_\Omega$; эталонные наклоны: $-1/6$ --- воздух, $-1$ --- трение качения)}
+  \label{fig:loglog}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Результаты аппроксимации по~\eqref{eq:fit}}
+  \label{tab:results}
+  \small
+  \begin{tabular}{|l|p{1.6cm}|p{1.6cm}|p{1.6cm}|p{1.6cm}|p{1.6cm}|p{1.6cm}|}
+    \hline
+    \rowcolor{headgreen} & A & B$_2$ & B$_3$ & C (кольцо) & D & E \\ \hline
+    $t_0$, с & & & & & & \\ \hline
+    $n_\Omega$ (ранняя стадия) & & & & & & \\ \hline
+    $n_\Omega$ (поздняя стадия) & & & & & & \\ \hline
+    $n_\alpha$ & & & & & & \\ \hline
+    $n_\Omega/n_\alpha$ & & & & & & \\ \hline
+    $\langle K\rangle$ & & & & & & \\ \hline
+    Теория & \multicolumn{6}{p{11.6cm}|}{воздух: $n_\Omega=1/6$, $n_\alpha=1/3$;\quad трение качения: $n_\Omega=1$, $n_\alpha=2$;\quad $n_\Omega/n_\alpha=1/2$} \\ \hline
+  \end{tabular}
+\end{table}
+
+\section{Выводы}
+
+\begin{enumerate}
+  \item Из уравнений движения с неголономной связью качения выведен закон стационарного качения
+    $\Omega^2\sin\alpha=g/(\gamma_1R)$ ($4g/R$ для диска, $2g/R$ для кольца) и энергия $E=\tfrac32MgR\sin\alpha$:
+    при $\alpha\to0$ частота звука неограниченно растёт, а энергия стремится к нулю.
+  \item Численная модель (уравнения Ньютона--Эйлера, РК4) воспроизводит закон стационарного качения для диска
+    и кольца до пяти значащих цифр и сохраняет энергию с точностью $10^{-12}$.
+  \item Смещение центра масс на $0{,}09R$ разрушает стационарный режим: угол колеблется с частотой нутации
+    по формуле~\eqref{eq:nu} (расхождение 1--1,5\,\%), нормальная реакция меняется от $0{,}4Mg$ до $2{,}8Mg$, в точке
+    касания появляется сила трения.
+  \item Оценки показывают, что на ранней стадии энергию забирает трение качения ($\delta\approx20$~мкм),
+    а при $\alpha\lesssim4^\circ$ --- вязкий воздух; опыт «кольцо против диска» должен это проверить.
+  \item По эксперименту: \blank[12cm]\\[4pt]
+    \blank[15.5cm]
+\end{enumerate}
+
+\section*{Литература}
+
+\begin{enumerate}[label={[\arabic*]}]
+  \item Moffatt H.\,K. Euler's disk and its finite-time singularity~// Nature. 2000. Vol.~404. P.~833--834.
+  \item Caps H., Dorbolo S., Ponte S. et al. Rolling and slipping motion of Euler's disk~// Phys. Rev. E. 2004.
+    Vol.~69. 056610.
+  \item Leine R.\,I. Experimental and theoretical investigation of the energy dissipation of a rolling disk during
+    its final stage of motion~// Arch. Appl. Mech. 2009. Vol.~79. P.~1063--1082.
+  \item Thorne B.\,G. et al. Air drag controls the finite-time singularity of Euler's disk~// arXiv:2603.14520. 2026.
+  \item Борисов А.\,В., Мамаев И.\,С. Динамика твёрдого тела.~--- М.--Ижевск: РХД, 2001.
+\end{enumerate}
+
+\end{document}
