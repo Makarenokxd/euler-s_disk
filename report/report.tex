@@ -117,9 +117,8 @@ $\Omega=\dot\varphi$ --- частота прецессии; $\psi$ --- угол 
   I_1\,\Omega^2\sin\alpha=MgR
   \quad\Longrightarrow\quad
   \boxed{\;\Omega^2\sin\alpha=\frac{g}{\gamma_1R}\;}\label{eq:steady}
-  \qquad\text{диск: }\ \Omega^2\sin\alpha=\frac{4g}{R},\qquad
-  \text{кольцо: }\ \Omega^2\sin\alpha=\frac{2g}{R}.
 \end{equation}
+Для сплошного диска $\Omega^2\sin\alpha=4g/R$, для кольца $\Omega^2\sin\alpha=2g/R$.
 Смысл формулы: момент силы реакции $Mg$ относительно центра, $MgR\cos\alpha$, равен скорости поворота
 горизонтальной составляющей момента импульса $I_1\Omega\sin\alpha\cdot\Omega\cos\alpha$ (рис.~\ref{fig:forces}).
 
@@ -352,8 +351,8 @@ $\sigma_\alpha=\sigma_H/(2R\cos\alpha)$;
 \subsection*{Модель}
 
 Уравнения~\eqref{eq:general} для тонкого твёрдого тела, катящегося без проскальзывания по горизонтальной плоскости, решаются
-методом Рунге--Кутты 4-го порядка с шагом $h=20$~мкс (код: \texttt{sim/rolling\_body.mjs}, тесты:
-\texttt{sim/rolling\_body.test.mjs}, данные для графиков: \texttt{report/data/make\_data.mjs}).
+методом Рунге--Кутты 4-го порядка с шагом $h=20$~мкс. Код модели --- \texttt{sim/rolling\_body.mjs},
+тесты --- \texttt{sim/rolling\_body.test.mjs}, данные для графиков --- \texttt{report/data/make\_data.mjs}.
 Состояние --- матрица поворота тела, угловая скорость и положение центра диска; ускорение $\dot{\boldsymbol\omega}$
 и сила реакции $\vect F$ находятся из линейной системы $3\times3$, высота центра на каждом шаге берётся из
 условия касания. Потерь в модели нет, поэтому сохранение энергии --- проверка кода.
@@ -441,7 +440,8 @@ $N=Mg$, энергия сохраняется с точностью $10^{-12}$. 
     \begin{tikzpicture}
       \begin{axis}[width=\linewidth,height=5.6cm,axis equal image,xlabel={$x$, мм},ylabel={$y$, мм},
         xmin=-48,xmax=48,ymin=-48,ymax=48,grid=both,grid style={gray!25},
-        legend pos=south east,legend cell align=left,legend style={font=\footnotesize}]
+        legend columns=2,legend cell align=left,
+        legend style={font=\footnotesize,at={(0.5,1.03)},anchor=south,draw=none}]
         \addplot[teal!70!black] table[x=Px,y=Py]{data/cut30.dat};
         \addlegendentry{точка касания $P$}
         \addplot[red!75!black,thick] table[x=Gx,y=Gy]{data/cut30.dat};
@@ -485,21 +485,23 @@ $\sigma_t=$~\blank[1.5cm]~с, частота кадров камеры \blank[1.
   \centering
   \caption{Время вращения $t_0$, с (начальный угол $\approx20^\circ$)}
   \label{tab:t0}
+  \footnotesize A --- основной диск на стекле; B$_2$, B$_3$ --- диски другой массы; C --- кольцо;
+  D$_2$, D$_3$ --- основной диск на оргстекле и на дереве; E --- в вакууме.\\[4pt]
   \small
-  \begin{tabular}{|c|p{1.25cm}|p{1.25cm}|p{1.25cm}|p{1.25cm}|p{1.25cm}|p{1.25cm}|p{1.25cm}|p{1.25cm}|}
+  \begin{tabular}{|c|*{7}{>{\centering\arraybackslash}p{1.6cm}|}}
     \hline
-    \rowcolor{headblue} № & A & B$_2$ & B$_3$ & C (кольцо) & D (оргстекло) & D (дерево) & E & \\ \hline
-    1 & & & & & & & & \\ \hline
-    2 & & & & & & & & \\ \hline
-    3 & & & & & & & & \\ \hline
-    4 & & & & & & & & \\ \hline
-    5 & & & & & & & & \\ \hline
-    6 & & & & & & & & \\ \hline
-    7 & & & & & & & & \\ \hline
-    8 & & & & & & & & \\ \hline
-    9 & & & & & & & & \\ \hline
-    10 & & & & & & & & \\ \hline
-    $\langle t_0\rangle$ & & & & & & & & \\ \hline
+    \rowcolor{headblue} № & A & B$_2$ & B$_3$ & C & D$_2$ & D$_3$ & E \\ \hline
+    1 & & & & & & & \\ \hline
+    2 & & & & & & & \\ \hline
+    3 & & & & & & & \\ \hline
+    4 & & & & & & & \\ \hline
+    5 & & & & & & & \\ \hline
+    6 & & & & & & & \\ \hline
+    7 & & & & & & & \\ \hline
+    8 & & & & & & & \\ \hline
+    9 & & & & & & & \\ \hline
+    10 & & & & & & & \\ \hline
+    $\langle t_0\rangle$ & & & & & & & \\ \hline
   \end{tabular}
 \end{table}
 
@@ -510,7 +512,7 @@ $\sigma_t=$~\blank[1.5cm]~с, частота кадров камеры \blank[1.
   \small
   \begin{tabular}{|c|p{1.1cm}|p{1.1cm}|p{1.1cm}|p{1.1cm}|p{1.1cm}|p{1.1cm}|p{1.1cm}|p{1.1cm}|p{1.1cm}|}
     \hline
-    \rowcolor{headblue} $t_0-t$, с & & & & & & & & & \\ \hline
+    $t_0-t$, с & & & & & & & & & \\ \hline
     $f$, Гц & & & & & & & & & \\ \hline
     $H$, мм & & & & & & & & & \\ \hline
     $\alpha$, $^\circ$ & & & & & & & & & \\ \hline
@@ -541,7 +543,7 @@ $\sigma_t=$~\blank[1.5cm]~с, частота кадров камеры \blank[1.
   \small
   \begin{tabular}{|l|p{1.6cm}|p{1.6cm}|p{1.6cm}|p{1.6cm}|p{1.6cm}|p{1.6cm}|}
     \hline
-    \rowcolor{headgreen} & A & B$_2$ & B$_3$ & C (кольцо) & D & E \\ \hline
+    \rowcolor{headgreen} & A & B$_2$ & B$_3$ & C & D$_2$, D$_3$ & E \\ \hline
     $t_0$, с & & & & & & \\ \hline
     $n_\Omega$ (ранняя стадия) & & & & & & \\ \hline
     $n_\Omega$ (поздняя стадия) & & & & & & \\ \hline
