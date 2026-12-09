@@ -16,13 +16,14 @@
 
 Подробный план с этапами и сроками: [docs/plan.md](docs/plan.md).
 Полный вывод формул: [theory/theory.md](theory/theory.md), его численная проверка: [sim/check_theory.py](sim/check_theory.py).
-Задание для интерактивной визуализации: [docs/visualize-spec.md](docs/visualize-spec.md).
+Отчёт: [report/report.tex](report/report.tex), как собрать PDF — [report/README.md](report/README.md).
 
 ## Структура репозитория
 
 ```
 theory/          вывод формул (LaTeX), заметки по статьям
-sim/             численная модель и её тесты
+sim/             численная модель и её тесты (rolling_body.mjs — полные уравнения качения)
+report/          отчёт в формате лабораторного практикума (LaTeX)
 data/raw/        исходные записи звука и видео (крупные файлы — Git LFS или ссылка)
 data/processed/  таблицы f(t), α(t) по запускам (CSV)
 analysis/        извлечение частоты, трекинг, аппроксимации, графики
